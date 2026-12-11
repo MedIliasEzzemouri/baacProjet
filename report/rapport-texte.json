@@ -3,68 +3,257 @@
   "subtitle": "Framework Big Data | Groupe 6 | Promotion AI et Data",
   "authors": "Ezzemouri Mohamed Ilias - Gendron Leo",
   "date": "11 décembre 2026",
-  "git": "Dépôt Git public : publication par les auteurs ; URL à ajouter.",
+  "git": "Dépôt Git public : https://github.com/MedIliasEzzemouri/baacProjet",
   "local": "PREUVES LOCALES - LOCAL_DOCKER. Les traitements et le stockage décrits ont été exécutés sur le Mac avec Docker Desktop. Aucune exécution Onyxia ni autorisation de substitution des preuves n’est attestée.",
   "pages": [
     {
       "title": "1. Question et données",
       "queryId": "contexte",
       "blocks": [
-        {"type":"p","text":"Comment se répartissent les usagers impliqués et leur gravité selon l’âge, la luminosité et la catégorie de route dans un extrait BAAC 2025 ? Le pipeline relie les quatre tables, conserve une ligne par usager et produit un jeu enrichi ainsi qu’une synthèse vérifiable. Sur 11 688 usagers, 2 123 sont tués ou hospitalisés (18,2 %) ; les 656 groupes de la synthèse concordent avec une vérification SQL indépendante."},
-        {"type":"h","text":"Une source publique, un extrait reproductible"},
-        {"type":"p","text":"Source : bases annuelles des accidents corporels de la circulation routière, Ministère de l’Intérieur / ONISR, millésime 2025 sur data.gouv.fr [1]. Licence déclarée au catalogue : Licence ouverte, identifiant fr-lo. Les quatre CSV ont été téléchargés le 11 décembre 2026 ; leurs URL exactes et empreintes SHA256 sont figées dans le manifeste [E1]."},
-        {"type":"p","text":"Les 5 000 accidents retenus sont les plus petits SHA256 de la chaîne « baac-local-2025:Num_Acc ». Toutes les lignes de caractéristiques, lieux, véhicules et usagers associées sont conservées, avec les valeurs et l’ordre des sources. Il s’agit d’un échantillonnage au niveau accident, non stratifié et sans pondération nationale ; les usagers d’un même accident ne sont pas indépendants."},
-        {"type":"table","headers":["CSV brut de l’extrait","Lignes","Octets","Grain / colonnes sources"],"widths":[0.27,0.12,0.18,0.43],"rows":[["caract_2025.csv","5 000","451 508","1 accident ; 15 colonnes"],["lieux_2025.csv","6 450","428 295","1 lieu ; 18 colonnes"],["vehicules_2025.csv","8 539","399 101","1 véhicule ; 11 colonnes"],["usagers_2025.csv","11 688","918 187","1 usager ; 16 colonnes"],["TOTAL CSV","31 677","2 197 091","2,20 Mo décimaux"]]},
-        {"type":"p","text":"Le périmètre brut livré est l’extrait de 2,20 Mo, dans la plage demandée de 1 à 5 Mo ; le manifeste est conservé séparément. Les CSV annuels utilisés pour le constituer pèsent 34 301 418 octets (34,30 Mo) et sont téléchargés temporairement. La conformité de cette définition du périmètre doit être confirmée si l’évaluation considère les sources annuelles complètes."},
-        {"type":"h","text":"Schéma utile et livrables analytiques"},
-        {"type":"p","text":"Num_Acc relie les quatre tables ; le couple (Num_Acc, id_vehicule) relie usagers et véhicules. Les usagers apportent catu, grav, sexe et an_nais ; les caractéristiques portent la date, hrmn, lum, atm, dep, com, lat et long ; les lieux apportent catr, surf et vma ; les véhicules apportent catv. Les identifiants restent des chaînes pour préserver leur représentation."},
-        {"type":"p","text":"Sorties : usagers_enrichis/ en Parquet et synthese.csv, groupé par Tranche_age, Luminosite, Route et Gravite, avec Nb_usagers et Nb_accidents distincts dans chaque groupe. Les nombres d’accidents ne sont pas additifs entre groupes ; les nombres d’usagers le sont. Le sujet BAAC provient de la requête Power Query fournie et conservée intégralement dans src/reference_baac.pq ; l’absence de recouvrement avec les jeux des anciens labs reste à confirmer par les auteurs."}
+        {
+          "type": "p",
+          "text": "Comment se répartissent les usagers impliqués et leur gravité selon l’âge, la luminosité et la catégorie de route dans un extrait BAAC 2025 ? Le pipeline relie les quatre tables, conserve une ligne par usager et produit un jeu enrichi ainsi qu’une synthèse vérifiable. Sur 11 688 usagers, 2 123 sont tués ou hospitalisés (18,2 %) ; les 656 groupes de la synthèse concordent avec une vérification SQL indépendante."
+        },
+        {
+          "type": "h",
+          "text": "Une source publique, un extrait reproductible"
+        },
+        {
+          "type": "p",
+          "text": "Source : bases annuelles des accidents corporels de la circulation routière, Ministère de l’Intérieur / ONISR, millésime 2025 sur data.gouv.fr [1]. Licence déclarée au catalogue : Licence ouverte, identifiant fr-lo. Les quatre CSV ont été téléchargés le 11 décembre 2026 ; leurs URL exactes et empreintes SHA256 sont figées dans le manifeste [E1]."
+        },
+        {
+          "type": "p",
+          "text": "Les 5 000 accidents retenus sont les plus petits SHA256 de la chaîne « baac-local-2025:Num_Acc ». Toutes les lignes de caractéristiques, lieux, véhicules et usagers associées sont conservées, avec les valeurs et l’ordre des sources. Il s’agit d’un échantillonnage au niveau accident, non stratifié et sans pondération nationale ; les usagers d’un même accident ne sont pas indépendants."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "CSV brut de l’extrait",
+            "Lignes",
+            "Octets",
+            "Grain / colonnes sources"
+          ],
+          "widths": [
+            0.27,
+            0.12,
+            0.18,
+            0.43
+          ],
+          "rows": [
+            [
+              "caract_2025.csv",
+              "5 000",
+              "451 508",
+              "1 accident ; 15 colonnes"
+            ],
+            [
+              "lieux_2025.csv",
+              "6 450",
+              "428 295",
+              "1 lieu ; 18 colonnes"
+            ],
+            [
+              "vehicules_2025.csv",
+              "8 539",
+              "399 101",
+              "1 véhicule ; 11 colonnes"
+            ],
+            [
+              "usagers_2025.csv",
+              "11 688",
+              "918 187",
+              "1 usager ; 16 colonnes"
+            ],
+            [
+              "TOTAL CSV",
+              "31 677",
+              "2 197 091",
+              "2,20 Mo décimaux"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Le périmètre brut livré est l’extrait de 2,20 Mo, dans la plage demandée de 1 à 5 Mo ; le manifeste est conservé séparément. Les CSV annuels utilisés pour le constituer pèsent 34 301 418 octets (34,30 Mo) et sont téléchargés temporairement. La conformité de cette définition du périmètre doit être confirmée si l’évaluation considère les sources annuelles complètes."
+        },
+        {
+          "type": "h",
+          "text": "Schéma utile et livrables analytiques"
+        },
+        {
+          "type": "p",
+          "text": "Num_Acc relie les quatre tables ; le couple (Num_Acc, id_vehicule) relie usagers et véhicules. Les usagers apportent catu, grav, sexe et an_nais ; les caractéristiques portent la date, hrmn, lum, atm, dep, com, lat et long ; les lieux apportent catr, surf et vma ; les véhicules apportent catv. Les identifiants restent des chaînes pour préserver leur représentation."
+        },
+        {
+          "type": "p",
+          "text": "Sorties : usagers_enrichis/ en Parquet et synthese.csv, groupé par Tranche_age, Luminosite, Route et Gravite, avec Nb_usagers et Nb_accidents distincts dans chaque groupe. Les nombres d’accidents ne sont pas additifs entre groupes ; les nombres d’usagers le sont. Le sujet BAAC provient de la requête Power Query fournie et conservée intégralement dans src/reference_baac.pq ; l’absence de recouvrement avec les jeux des anciens labs reste à confirmer par les auteurs."
+        }
       ]
     },
     {
       "title": "2. Traitements, qualité et choix techniques",
       "queryId": "qualite",
       "blocks": [
-        {"type":"flow","steps":["CSV officiels\nSHA256 + extrait","S3 local\nbruts vérifiés","Spark\nnettoyage + jointures","Parquet + CSV\nS3 traité"],"verification":"Contrôle indépendant DuckDB : relecture des CSV bruts et comparaison des résultats"},
-        {"type":"p","text":"boto3 écrit les objets bruts dans SeaweedFS puis les relit et compare leur contenu octet par octet. Spark traite ces objets relus sur disque temporaire : aucune lecture Spark s3a:// n’est revendiquée. Les lignes brutes exactement identiques sont dédoublonnées ; aucune n’a été supprimée dans l’extrait. Les clés des caractéristiques et véhicules doivent être uniques, sinon le traitement s’arrête."},
-        {"type":"p","text":"Les lieux sont regroupés par accident avant trois jointures gauches successives. Les effectifs restent 11 688 à chaque étape, sans correspondance manquante. Types numériques, dates, âge borné à 0-120 ans, tranches d’âge et horaires, coordonnées et libellés sont ensuite calculés. Les heures sont contrôlées aussi sur les minutes. La règle « coordonnée zéro = valeur manquante » est héritée de la requête ; elle pourrait exclure une coordonnée géographiquement valide."},
-        {"type":"table","headers":["Constat réel [E3]","Effectif / exemple","Traitement"],"widths":[0.28,0.40,0.32],"rows":[["Âge absent ou invalide","226 usagers ; accident 202500047563, naissance absente","Age nul ; tranche Inconnu"],["Sexe non renseigné","199 usagers ; même accident, sexe = -1","Libellé Inconnu"],["Plusieurs lieux","1 435 accidents ; 6 450 lieux au total","Regroupement par accident ; nombre de lieux conservé"],["Surfaces différentes","16 accidents ; 202500000008 : 1 et 2","surf = 0 (indéterminée)"],["Vitesses différentes","437 accidents ; 202500000170 : 50 et 80","vma nulle, sans choix arbitraire"]]},
-        {"type":"p","text":"Les différences entre lieux ne prouvent pas une erreur de saisie : le regroupement réduit une information de granularité plus fine. Aucun conflit de catégorie de route n’est observé. Les dates, heures, coordonnées et codes de gravité sont tous valides après contrôle dans cet extrait. Une ligne vide finale par fichier annuel a été ignorée à la préparation [E1]."},
-        {"type":"h","text":"Mesures locales et alternative examinée"},
-        {"type":"benchmark"},
-        {"type":"p","text":"Mesure [E4] : même agrégation, mêmes 4 Parquet locaux (643 855 octets), 2 threads par moteur, 3 répétitions, collecte incluse, session unique. Spark est exécuté avant DuckDB ; caches OS et JIT non contrôlés. Les 656 groupes sont identiques. Ce microbenchmark porte uniquement sur l’agrégation, sans les transferts S3 ni les jointures du pipeline."},
-        {"type":"p","text":"DuckDB seul est plus rapide sur cette petite agrégation ; il est retenu pour la vérification, pas comme moteur principal, afin de conserver le traitement Spark étudié et ses jointures. Ce choix est pédagogique, sans avantage de performance démontré ici. SeaweedFS fournit une API S3 locale persistante ; boto3 évite l’ajout de JAR Hadoop. Le pipeline complet observé dure 16,29 s [E3], sans prétendre mesurer un cluster."}
+        {
+          "type": "flow",
+          "steps": [
+            "CSV officiels\nSHA256 + extrait",
+            "S3 local\nbruts vérifiés",
+            "Spark\nnettoyage + jointures",
+            "Parquet + CSV\nS3 traité"
+          ],
+          "verification": "Contrôle indépendant DuckDB : relecture des CSV bruts et comparaison des résultats"
+        },
+        {
+          "type": "p",
+          "text": "boto3 écrit les objets bruts dans SeaweedFS puis les relit et compare leur contenu octet par octet. Spark traite ces objets relus sur disque temporaire : aucune lecture Spark s3a:// n’est revendiquée. Les lignes brutes exactement identiques sont dédoublonnées ; aucune n’a été supprimée dans l’extrait. Les clés des caractéristiques et véhicules doivent être uniques, sinon le traitement s’arrête."
+        },
+        {
+          "type": "p",
+          "text": "Les lieux sont regroupés par accident avant trois jointures gauches successives. Les effectifs restent 11 688 à chaque étape, sans correspondance manquante. Types numériques, dates, âge borné à 0-120 ans, tranches d’âge et horaires, coordonnées et libellés sont ensuite calculés. Les heures sont contrôlées aussi sur les minutes. La règle « coordonnée zéro = valeur manquante » est héritée de la requête ; elle pourrait exclure une coordonnée géographiquement valide."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Constat réel [E3]",
+            "Effectif / exemple",
+            "Traitement"
+          ],
+          "widths": [
+            0.28,
+            0.4,
+            0.32
+          ],
+          "rows": [
+            [
+              "Âge absent ou invalide",
+              "226 usagers ; accident 202500047563, naissance absente",
+              "Age nul ; tranche Inconnu"
+            ],
+            [
+              "Sexe non renseigné",
+              "199 usagers ; même accident, sexe = -1",
+              "Libellé Inconnu"
+            ],
+            [
+              "Plusieurs lieux",
+              "1 435 accidents ; 6 450 lieux au total",
+              "Regroupement par accident ; nombre de lieux conservé"
+            ],
+            [
+              "Surfaces différentes",
+              "16 accidents ; 202500000008 : 1 et 2",
+              "surf = 0 (indéterminée)"
+            ],
+            [
+              "Vitesses différentes",
+              "437 accidents ; 202500000170 : 50 et 80",
+              "vma nulle, sans choix arbitraire"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Les différences entre lieux ne prouvent pas une erreur de saisie : le regroupement réduit une information de granularité plus fine. Aucun conflit de catégorie de route n’est observé. Les dates, heures, coordonnées et codes de gravité sont tous valides après contrôle dans cet extrait. Une ligne vide finale par fichier annuel a été ignorée à la préparation [E1]."
+        },
+        {
+          "type": "h",
+          "text": "Mesures locales et alternative examinée"
+        },
+        {
+          "type": "benchmark"
+        },
+        {
+          "type": "p",
+          "text": "Mesure [E4] : même agrégation, mêmes 4 Parquet locaux (643 855 octets), 2 threads par moteur, 3 répétitions, collecte incluse, session unique. Spark est exécuté avant DuckDB ; caches OS et JIT non contrôlés. Les 656 groupes sont identiques. Ce microbenchmark porte uniquement sur l’agrégation, sans les transferts S3 ni les jointures du pipeline."
+        },
+        {
+          "type": "p",
+          "text": "DuckDB seul est plus rapide sur cette petite agrégation ; il est retenu pour la vérification, pas comme moteur principal, afin de conserver le traitement Spark étudié et ses jointures. Ce choix est pédagogique, sans avantage de performance démontré ici. SeaweedFS fournit une API S3 locale persistante ; boto3 évite l’ajout de JAR Hadoop. Le pipeline complet observé dure 16,29 s [E3], sans prétendre mesurer un cluster."
+        }
       ]
     },
     {
       "title": "3. Résultats et interprétation",
       "queryId": "Tranche_age",
       "blocks": [
-        {"type":"p","text":"L’extrait comprend 4 907 usagers indemnes (42,0 %), 4 658 blessés légers (39,9 %), 1 813 blessés hospitalisés (15,5 %) et 310 tués (2,7 %). Les pourcentages sont calculés sur 11 688 usagers ; leur somme peut différer de 100 % à cause des arrondis. Aucun code de gravité n’est inconnu [E3]."},
-        {"type":"h","text":"La part des tués ou hospitalisés varie selon l’âge"},
-        {"type":"agechart"},
-        {"type":"p","text":"Parmi les usagers de 75 ans et plus, 207 sur 649 sont tués ou hospitalisés (31,9 %), contre 338 sur 2 256 chez les 25-34 ans (15,0 %), soit 16,9 points d’écart descriptif. Les 226 âges inconnus sont conservés dans le total et absents du graphique ; ils correspondent ici à des usagers indemnes. L’âge est approximé par année d’accident moins année de naissance."},
-        {"type":"h","text":"Luminosité et route : des contrastes dans l’extrait"},
-        {"type":"comparison"},
-        {"type":"p","text":"Les routes départementales regroupent 1 112 des 2 123 usagers tués ou hospitalisés (52,4 %), pour 37,9 % des usagers de l’extrait. Sans éclairage public la nuit, la part est de 23,4 %, contre 18,1 % en plein jour. Ces écarts ne sont ajustés ni sur l’âge, ni sur le véhicule, ni sur la localisation ; aucune causalité n’est établie."},
-        {"type":"p","text":"Limites : sélection d’accidents corporels enregistrés, exposition au trafic inconnue, seulement 5 000 accidents et absence de pondération. La part parmi les personnes déjà impliquées ne mesure pas un risque d’accident dans la population. Les petites catégories (par exemple 114 usagers avec éclairage public éteint) sont fragiles ; ces résultats ne sont pas des estimations nationales."}
+        {
+          "type": "p",
+          "text": "L’extrait comprend 4 907 usagers indemnes (42,0 %), 4 658 blessés légers (39,9 %), 1 813 blessés hospitalisés (15,5 %) et 310 tués (2,7 %). Les pourcentages sont calculés sur 11 688 usagers ; leur somme peut différer de 100 % à cause des arrondis. Aucun code de gravité n’est inconnu [E3]."
+        },
+        {
+          "type": "h",
+          "text": "La part des tués ou hospitalisés varie selon l’âge"
+        },
+        {
+          "type": "agechart"
+        },
+        {
+          "type": "p",
+          "text": "Parmi les usagers de 75 ans et plus, 207 sur 649 sont tués ou hospitalisés (31,9 %), contre 338 sur 2 256 chez les 25-34 ans (15,0 %), soit 16,9 points d’écart descriptif. Les 226 âges inconnus sont conservés dans le total et absents du graphique ; ils correspondent ici à des usagers indemnes. L’âge est approximé par année d’accident moins année de naissance."
+        },
+        {
+          "type": "h",
+          "text": "Luminosité et route : des contrastes dans l’extrait"
+        },
+        {
+          "type": "comparison"
+        },
+        {
+          "type": "p",
+          "text": "Les routes départementales regroupent 1 112 des 2 123 usagers tués ou hospitalisés (52,4 %), pour 37,9 % des usagers de l’extrait. Sans éclairage public la nuit, la part est de 23,4 %, contre 18,1 % en plein jour. Ces écarts ne sont ajustés ni sur l’âge, ni sur le véhicule, ni sur la localisation ; aucune causalité n’est établie."
+        },
+        {
+          "type": "p",
+          "text": "Limites : sélection d’accidents corporels enregistrés, exposition au trafic inconnue, seulement 5 000 accidents et absence de pondération. La part parmi les personnes déjà impliquées ne mesure pas un risque d’accident dans la population. Les petites catégories (par exemple 114 usagers avec éclairage public éteint) sont fragiles ; ces résultats ne sont pas des estimations nationales."
+        }
       ]
     },
     {
       "title": "4. Preuves, changement d’échelle et reproduction",
       "queryId": "contexte",
       "blocks": [
-        {"type":"p","text":"Toutes les preuves ci-dessous sont locales. Identifiant de service : ece-bigdata-local-s3-1 ; Docker Desktop 4.80.0, moteur Linux ARM64, 4 CPU et environ 16,75 Go de mémoire attribuée. Versions : Spark 4.1.0, DuckDB 1.4.3, boto3 1.44.23 et PyArrow 23.0.1. Le run de référence du 11/12/2026 va de 00:30:40 à 00:30:56 UTC (01:30:40 à 01:30:56, heure de Paris) [E3]."},
-        {"type":"evidence"},
-        {"type":"p","text":"Vérification indépendante : verify_baac.py relit les quatre CSV avec DuckDB, applique ses propres transformations SQL puis compare les multiensembles des dimensions de chaque usager et les 656 groupes agrégés aux sorties Spark. Résultat : zéro différence. Le diagnostic d’environnement valide aussi l’écriture/lecture S3 et le calcul 1 + ... + 100 = 5 050 avec les deux moteurs [E2]. Deux runs réels ont réussi et réutilisé le même préfixe brut ; les 13 fichiers initiaux du kit sont inchangés."},
-        {"type":"h","text":"Si le volume était multiplié par 100"},
-        {"type":"p","text":"Scénario non exécuté : à structure et composition identiques, les bruts représenteraient 219 709 100 octets (219,71 Mo), 500 000 accidents et 1 168 800 usagers. Les effectifs seraient multipliés par 100 et les proportions resteraient identiques uniquement par cette hypothèse ; de nouvelles observations réelles pourraient changer les distributions. La durée ne peut pas être extrapolée linéairement."},
-        {"type":"p","text":"Le code actuel charge les CSV, ensembles de dédoublonnage et objets S3 en mémoire côté pilote. Pour passer à l’échelle : lecture CSV distribuée avec schéma explicite et connecteur S3A adapté, contrôle de l’unicité et des clés de partitionnement, écritures Parquet partitionnées si utiles, puis mesure des temps, mémoire et transferts. Le présent mode local[2] n’a pas été validé sur un cluster et le gain Spark à ce volume reste à mesurer."},
-        {"type":"h","text":"Reproduire et situer la conformité"},
-        {"type":"p","text":"Depuis local-dev/ : python3 bootstrap.py ; docker compose build app ; docker compose up -d s3 ; docker compose run --rm app ; docker compose run --rm app python src/prepare_baac.py ; docker compose run --rm app python src/pipeline.py. Le README donne l’arrêt et la vérification autonome. Les données S3 persistent dans le volume local ; le fichier .env ne doit pas être publié."},
-        {"type":"p","text":"Les journaux et inventaires cités sont des preuves textuelles locales, sans namespace Onyxia. Les captures Onyxia avec identifiant, date et heure exigées par l’énoncé restent à fournir, sauf accord explicite de l’enseignante pour une substitution locale. L’URL du dépôt public sera ajoutée après publication par les auteurs ; les 10 commits réels sur plusieurs jours et les contributions des deux membres ne sont pas attestés ici."},
-        {"type":"sources"}
+        {
+          "type": "p",
+          "text": "Toutes les preuves ci-dessous sont locales. Identifiant de service : ece-bigdata-local-s3-1 ; Docker Desktop 4.80.0, moteur Linux ARM64, 4 CPU et environ 16,75 Go de mémoire attribuée. Versions : Spark 4.1.0, DuckDB 1.4.3, boto3 1.44.23 et PyArrow 23.0.1. Le run de référence du 11/12/2026 va de 00:30:40 à 00:30:56 UTC (01:30:40 à 01:30:56, heure de Paris) [E3]."
+        },
+        {
+          "type": "evidence"
+        },
+        {
+          "type": "p",
+          "text": "Vérification indépendante : verify_baac.py relit les quatre CSV avec DuckDB, applique ses propres transformations SQL puis compare les multiensembles des dimensions de chaque usager et les 656 groupes agrégés aux sorties Spark. Résultat : zéro différence. Le diagnostic d’environnement valide aussi l’écriture/lecture S3 et le calcul 1 + ... + 100 = 5 050 avec les deux moteurs [E2]. Deux runs réels ont réussi et réutilisé le même préfixe brut ; les 13 fichiers initiaux du kit sont inchangés."
+        },
+        {
+          "type": "h",
+          "text": "Si le volume était multiplié par 100"
+        },
+        {
+          "type": "p",
+          "text": "Scénario non exécuté : à structure et composition identiques, les bruts représenteraient 219 709 100 octets (219,71 Mo), 500 000 accidents et 1 168 800 usagers. Les effectifs seraient multipliés par 100 et les proportions resteraient identiques uniquement par cette hypothèse ; de nouvelles observations réelles pourraient changer les distributions. La durée ne peut pas être extrapolée linéairement."
+        },
+        {
+          "type": "p",
+          "text": "Le code actuel charge les CSV, ensembles de dédoublonnage et objets S3 en mémoire côté pilote. Pour passer à l’échelle : lecture CSV distribuée avec schéma explicite et connecteur S3A adapté, contrôle de l’unicité et des clés de partitionnement, écritures Parquet partitionnées si utiles, puis mesure des temps, mémoire et transferts. Le présent mode local[2] n’a pas été validé sur un cluster et le gain Spark à ce volume reste à mesurer."
+        },
+        {
+          "type": "h",
+          "text": "Reproduire et situer la conformité"
+        },
+        {
+          "type": "p",
+          "text": "Depuis local-dev/ : python3 bootstrap.py ; docker compose build app ; docker compose up -d s3 ; docker compose run --rm app ; docker compose run --rm app python src/prepare_baac.py ; docker compose run --rm app python src/pipeline.py. Le README donne l’arrêt et la vérification autonome. Les données S3 persistent dans le volume local ; le fichier .env ne doit pas être publié."
+        },
+        {
+          "type": "p",
+          "text": "Les journaux et inventaires cités sont des preuves textuelles locales, sans namespace Onyxia. Les captures Onyxia avec identifiant, date et heure exigées par l’énoncé restent à fournir, sauf accord explicite de l’enseignante pour une substitution locale. Le dépôt baacProjet est référencé en première page ; la publication du code reste à vérifier après le push des auteurs. Les 10 commits réels sur plusieurs jours et les contributions des deux membres ne sont pas attestés ici."
+        },
+        {
+          "type": "sources"
+        }
       ]
     }
-  ]
+  ],
+  "git_url": "https://github.com/MedIliasEzzemouri/baacProjet"
 }

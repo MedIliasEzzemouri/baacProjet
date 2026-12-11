@@ -5,7 +5,7 @@
   "text_checks": "Auteurs, groupe, marque locale sur chaque page, resultats, sources et scenario x100 presents.",
   "analytics_checks": "Totaux reconcilies; parts recalculees; comparaison Spark/DuckDB reelle avec 656 groupes identiques.",
   "original_files_preserved": 13,
-  "pdf_sha256": "1d9135486c912fd4cc9c171a90adfa85c49e73c40e141b1ddfbf49a03cfeb8b6",
+  "pdf_sha256": "eea3cef1286353d30dd82de696e221c84ecba701003151e4c5f78d0d26fe2e29",
   "layout_bounds": [
     {
       "page": 1,
@@ -24,5 +24,8 @@
       "body_bottom_pt": 658.9
     }
   ],
-  "pending": "URL du depot public attendue des auteurs; conformite Onyxia non attestee."
+  "pending": "Publication du code apres push des auteurs; conformite Onyxia et historique de 10 commits non attestes.",
+  "repository_url": "https://github.com/MedIliasEzzemouri/baacProjet",
+  "repository_visibility_verified": "public",
+  "git_url_clickable_in_pdf": true
 }
