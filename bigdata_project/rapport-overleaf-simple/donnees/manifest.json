@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-12-11T16:31:59.473969+00:00",
+  "source": "ONISR / Ministere de l interieur / data.gouv.fr",
+  "license": "Licence Ouverte / Open Licence (see source dataset)",
+  "year": 2023,
+  "selection": "int(sha256(trim(Num_Acc)).hexdigest()[:8],16) % 6 == 0",
+  "scope": "Selected accidents and ALL corresponding users; all original columns. Not the full national dataset.",
+  "files": [
+    {
+      "name": "caract.csv",
+      "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2023/20241028-103125/caract-2023.csv",
+      "source_sha256": "e6cb8685b7e144e56365bed7c542bd90a95c3512431b9ba0e62a01cfd4a87ac0",
+      "source_rows": 54822,
+      "rows": 9182,
+      "bytes": 828877,
+      "sha256": "98db535a0e7d3b31fd522b7f8e9d92570c5e13f36da9a8ffd469926ae591e562"
+    },
+    {
+      "name": "usagers.csv",
+      "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2023/20241023-153328/usagers-2023.csv",
+      "source_sha256": "d309a59f0baff86cf3f082db9711e61690d23ea82ec8ebafcad7ab4c5e6b59b9",
+      "source_rows": 125789,
+      "rows": 21192,
+      "bytes": 1670788,
+      "sha256": "f935a2e00eada618476b6c887d73dd97bda6203ecedec1a877915977578dc52f"
+    }
+  ],
+  "total_raw_bytes": 2499665
+}

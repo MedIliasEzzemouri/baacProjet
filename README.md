@@ -7,8 +7,8 @@ et Python, mesures et captures reelles.
 
 [Projet et reproduction](bigdata_project/README.md)
 
-Rapport PDF, captures et sources Overleaf : disponibles dans le workspace Onyxia, sous `bigdata_project/deliverables/` et `bigdata_project/rapport-overleaf-simple/`.
+[Rapport PDF](bigdata_project/deliverables/Rapport_Projet_BAAC_Onyxia.pdf)
 
-Le code et les resultats sont publies ici ; les documents et captures restent dans le workspace Onyxia.
+[Sources Overleaf](bigdata_project/rapport-overleaf-simple/main.tex)
 
 Depot Git public : https://github.com/MedIliasEzzemouri/baacProjet

@@ -17,5 +17,3 @@ fichier results/results.json contiennent les mesures de reference.
 Les diagnostics anterieurs offline/403 sont conserves dans l'archive comme
 historique et ne constituent pas les preuves de l'execution S3 finale.
 Aucune cle ni aucun jeton ne doit etre ajoute dans ces fichiers.
-
-Les images mentionnees sont conservees dans le workspace Onyxia.

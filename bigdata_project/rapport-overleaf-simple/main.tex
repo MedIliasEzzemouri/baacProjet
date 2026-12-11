@@ -1,0 +1,184 @@
+% Projet autonome pour Overleaf : choisir main.tex et le compilateur pdfLaTeX.
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[margin=1.65cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,tabularx,array,amsmath}
+\usepackage{caption}
+\usepackage{tikz,pgfplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta}
+\newcommand{\Auteur}{Ezzemouri Mohamed Ilias}
+\newcommand{\Binome}{Gendron Leo}
+\newcommand{\Groupe}{6}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\captionsetup{font=footnotesize,labelfont=normalfont,skip=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Framework Big Data -- ECE}
+\fancyhead[R]{\small BAAC 2023}
+\fancyfoot[L]{\footnotesize Groupe 6 -- Ezzemouri Mohamed Ilias -- Gendron Leo}
+\fancyfoot[R]{\footnotesize \thepage/4}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{13pt}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={BAAC 2023 : luminosité et gravité des accidents},pdfauthor={Ezzemouri Mohamed Ilias - Gendron Leo}}
+\newcommand{\capture}[3]{%
+  \begin{center}\includegraphics[width=0.75\linewidth]{captures/#1}%
+  \captionof{figure}{#2}\label{#3}\end{center}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Luminosité et gravité des accidents}\par
+{\large Pipeline BAAC 2023 sur Onyxia}\par
+\Auteur{} -- \Binome{}\par
+Framework Big Data \textbar{} Groupe \Groupe{} \textbar{} Promotion AI et Data\par
+\small Dépôt Git public : \url{https://github.com/MedIliasEzzemouri/baacProjet}\par
+11 décembre 2026
+\end{center}
+
+\section*{1. Question et données}
+\textbf{Question étudiée.} Dans un extrait BAAC 2023, comment varie la part d'usagers tués parmi les usagers de gravité connue selon la luminosité ? Une comparaison en et hors agglomération complète cette analyse descriptive.
+
+Les données publiques proviennent de l'ONISR et du ministère de l'Intérieur, sur data.gouv.fr, sous Licence Ouverte [1]. Elles ont été téléchargées le 11 décembre 2026. Le jeu utilisé contient \textbf{2\,499\,665 octets}, soit 2,50 Mo : il respecte la limite de 1 à 5 Mo et diffère des données des labs du cours.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lrrX@{}}
+\toprule
+\textbf{Fichier brut} & \textbf{Lignes} & \textbf{Octets} & \textbf{Champs utiles}\\
+\midrule
+\texttt{caract.csv} & 9\,182 & 828\,877 & \texttt{Num\_Acc}, \texttt{lum}, \texttt{agg}, date\\
+\texttt{usagers.csv} & 21\,192 & 1\,670\,788 & \texttt{Num\_Acc}, \texttt{id\_usager}, \texttt{grav}, \texttt{an\_nais}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Sélection reproductible.} Un accident est retenu si les huit premiers caractères hexadécimaux du SHA256 de son identifiant, convertis en entier, donnent un reste nul modulo 6. Tous ses usagers sont ensuite conservés, ainsi que les colonnes d'origine. Le résultat comprend \textbf{9\,182 accidents et 21\,192 usagers}. La sélection ne filtre ni sur la gravité ni sur la date ; elle ne constitue pas un bilan national exhaustif. Les URL exactes, tailles, effectifs et empreintes des fichiers sources et des extraits sont consignés dans \texttt{manifest.json}. Les fichiers annuels complets sont téléchargés temporairement pour produire cet extrait.
+
+\section*{2. Chaîne de traitement}
+\begin{center}
+\begin{tikzpicture}[font=\small, box/.style={draw,thin,align=center,minimum height=8mm}, >=Stealth]
+\node[box,text width=3.0cm] (raw) {S3 : CSV bruts\\relecture et SHA256};
+\node[box,text width=3.2cm,right=10mm of raw] (spark) {Spark \texttt{local[2]}\\nettoyage et jointure};
+\node[box,text width=3.0cm,right=10mm of spark] (gold) {S3 : Parquet et Gold\\publication des résultats};
+\node[box,text width=7.8cm,below=9mm of spark] (verif) {DuckDB relit les bruts et vérifie les cinq groupes\\Contrôles Python CSV et relecture S3};
+\draw[->] (raw) -- (spark);\draw[->] (spark) -- (gold);
+\draw[->] (raw.south) |- (verif.west);\draw[->] (gold.south) |- (verif.east);
+\end{tikzpicture}
+\captionof{figure}{Traitement exécuté et vérifications indépendantes.}
+\end{center}
+
+Boto3 dépose les CSV dans S3, les relit et contrôle leurs SHA256. Spark traite ces copies dans un répertoire local de travail, puis les résultats sont remis dans S3. Ce passage par disque évite le connecteur Hadoop S3A. Les sorties sont un Parquet de sept colonnes (270\,827 octets, en deux fichiers) et un CSV Gold de cinq groupes (311 octets).
+
+L'exécution de référence a démarré le \textbf{11/12/2026 à 17:05:04 UTC}, dans le pod \texttt{jupyter-pyspark-650024-0}. Python 3.13.15, Java 21, Spark 4.1.1, DuckDB 1.5.5 et boto3 1.44.23 ont été utilisés. Aucun service supplémentaire n'est déployé. Spark fonctionne dans un pod Onyxia, sans cluster Spark distribué.
+
+\capture{capture01.jpg}{Versions, taille du jeu brut et empreintes. Namespace et horodatages visibles.}{fig:env}
+
+\newpage
+\section*{3. Qualité des données et contrôles}
+Le grain retenu est \textbf{un usager impliqué}. Les clés d'accident et d'usager doivent être uniques. La jointure usagers--caractéristiques est plusieurs-vers-un : une clé conflictuelle, une ligne orpheline ou une augmentation du nombre d'usagers arrête le traitement.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{6.0cm}rX@{}}
+\toprule
+\textbf{Contrôle observé} & \textbf{Lignes} & \textbf{Traitement ou résultat}\\
+\midrule
+Identifiants avec espaces insécables & 21\,192 & Retrait des espaces ordinaires et U+00A0 ; contrôle d'unicité.\\
+Gravité inconnue (\texttt{grav = -1}) & 25 & Ligne conservée, exclue du dénominateur des gravités connues.\\
+Naissance absente ou âge hors [0,120] & 423 & Âge laissé nul, sans imputation.\\
+Luminosité inconnue & 0 & Catégorie inconnue prévue si nécessaire.\\
+Doublons exacts supprimés & 0 & Contrôle effectué avant la jointure.\\
+Usagers sans caractéristiques & 0 & Intégrité de la clé étrangère vérifiée.\\
+Usagers après jointure & 21\,192 & Nombre identique à celui d'avant jointure.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Exemples réels.} Pour l'accident \texttt{202300001254}, l'usager \texttt{203848239} a une gravité de $-1$. Pour l'accident \texttt{202300000235}, l'année de naissance de l'usager \texttt{203850639} est absente. La normalisation transforme \og 203 850 639\fg{} en \og 203850639\fg{}. L'âge est approximatif, car il est calculé par différence d'années.
+
+\textbf{Indicateur calculé.} Les codes de gravité suivent le dictionnaire ONISR [2] : 1 = indemne, 2 = tué, 3 = blessé hospitalisé et 4 = blessé léger.
+\[
+\text{Part de tués}=\frac{\text{Usagers avec gravité }2}{\text{Usagers avec gravité dans }\{1,2,3,4\}}\times100.
+\]
+Le dénominateur total comprend 21\,167 usagers ; les 25 gravités inconnues sont isolées.
+
+\capture{capture02.jpg}{Contrôles Spark, conservation du grain et exemples de valeurs manquantes.}{fig:quality}
+
+\textbf{Vérification indépendante.} DuckDB relit directement les deux CSV bruts et réalise sa propre jointure et son agrégation SQL. Les nombres d'usagers, de gravités connues et de tués sont identiques à ceux de Spark dans les cinq groupes. Un troisième calcul, avec le module Python \texttt{csv}, confirme 9\,182 accidents, 21\,192 usagers et 600 tués. Un résultat modifié de $+1$ tué est rejeté par le contrôle.
+
+\capture{capture03.jpg}{Résultats, benchmark, concordance DuckDB, contrôle Python et rejet d'un résultat altéré.}{fig:tests}
+
+\newpage
+\section*{4. Résultats et comparaison des moteurs}
+La nuit sans éclairage compte \textbf{138 tués sur 2\,376 usagers de gravité connue}, soit 5,81\,\%, contre \textbf{346 sur 13\,787}, soit 2,51\,\%, en plein jour. L'écart est de 3,30 points et le rapport de proportions vaut 2,31. Il s'agit d'une association descriptive, pas d'un risque par kilomètre parcouru ni d'un effet causal.
+
+\begin{center}
+\resizebox{\linewidth}{!}{\input{graphes/gravite.tex}}
+\captionof{figure}{Part d'usagers tués parmi ceux de gravité connue, selon la luminosité.}
+\end{center}
+
+\textbf{Rôle du contexte.} Hors agglomération, la part est de 6,13\,\% la nuit sans éclairage, contre 4,41\,\% en plein jour. En agglomération, elle est de 4,13\,\% contre 1,29\,\%. Le trafic, la vitesse et les véhicules ne sont pas ajustés. Le groupe \og éclairage éteint\fg{} ne compte que neuf tués : son interprétation reste limitée.
+
+\subsection*{Mesures de performance}
+Les deux moteurs exécutent la même requête sur le \textbf{même Parquet nettoyé}, dans le même pod, avec deux threads. Une exécution de chauffe précède cinq répétitions mesurées. Le démarrage de Spark est exclu des médianes. Les résultats restent exacts.
+
+\begin{center}
+\input{graphes/benchmark.tex}
+\captionof{figure}{Temps médian de l'agrégation. Axe horizontal logarithmique pour rendre les deux durées lisibles.}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Mesure réelle} & \textbf{Spark 4.1.1} & \textbf{DuckDB 1.5.5}\\
+\midrule
+Médiane de cinq répétitions & 0,540151 s & 0,004946 s\\
+Minimum--maximum & 0,523075--1,006424 s & 0,004276--0,006918 s\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Spark démarre en 10,497 s ; transformations et contrôles prennent 25,886 s. La vérification des CSV avec DuckDB prend 0,400 s. Le pipeline complet avec S3 dure \textbf{43,113 s}. Ces mesures décrivent un microbenchmark local, pas un débit distribué.
+
+\textbf{Choix technique.} DuckDB est environ 109 fois plus rapide pour cette requête et convient mieux à 2,5 Mo. Spark est conservé pour appliquer les DataFrames, la jointure, les contrôles et l'export Parquet du cours ; son surcoût est mesuré. Un pipeline entièrement DuckDB serait plus simple à cette échelle. Aucun service Trino ou Polaris supplémentaire n'est nécessaire pour répondre à la question.
+
+\newpage
+\section*{5. Stockage S3, reproduction et limites}
+Le bucket vérifié est \texttt{user-mi-ezzemouri-ece}. Les données brutes se trouvent sous \path{bigdata_project/baac2023/raw/} et les résultats sous \path{bigdata_project/baac2023/processed/}. Sept objets ont été listés lors du contrôle, dont les deux CSV bruts, deux Parquet et le CSV Gold.
+
+\capture{capture04.jpg}{Contenu S3 et contrôles des objets bruts et publiés : empreintes, CSV Gold et Parquet.}{fig:s3}
+
+Les bruts relus ont les SHA256 attendus. Le CSV Gold est identique octet par octet au fichier local. DuckDB relit les Parquet publiés et confirme les cinq groupes, 21\,192 usagers et 600 tués. Les captures des figures \ref{fig:env}, \ref{fig:quality}, \ref{fig:tests} et \ref{fig:s3} conservent le namespace et les horodatages ; les images complètes sont fournies avec ce projet Overleaf.
+
+\subsection*{Rejouer les tests}
+Depuis \texttt{/home/onyxia/work/bigdata\_project} :
+\begin{quote}\small\ttfamily
+.venv/bin/python src/verify.py results/results.json\\
+.venv/bin/python src/verify\_s3.py\\
+.venv/bin/python src/demo.py results\\
+.venv/bin/python src/demo.py verify
+\end{quote}
+Pour reprendre le pipeline complet, renouveler le profil S3 personnel Onyxia puis lancer \texttt{src/pipeline.py}. Le README du projet décrit l'installation et la relance. \texttt{src/prepare.py} régénère les CSV à partir des sources publiques et du critère de sélection documenté. Les identifiants temporaires restent hors dépôt.
+
+\subsection*{Passage à un volume 100 fois supérieur}
+À densité constante, le jeu représenterait environ \textbf{250 Mo de CSV et 2,12 millions d'usagers}. Il faudrait conserver Parquet, projeter les colonnes utiles, choisir des partitions de taille suffisante et contrôler la mémoire. Une nouvelle mesure de DuckDB précéderait le choix d'un Spark distribué. Les temps ne se multiplient pas nécessairement par 100. Avec de nouveaux cas, les proportions pourraient changer ; recopier les mêmes fichiers ne crée pas un nouvel échantillon et viole les clés.
+
+\subsection*{Limites et état du dépôt}
+L'étude porte sur un seul millésime et un extrait déterministe. Elle ne contient pas l'exposition au trafic, de pondération nationale ni d'ajustement multivarié. Les valeurs inconnues ne sont pas supposées manquer au hasard. Les résultats décrivent les usagers enregistrés dans des accidents corporels, pas l'ensemble des déplacements.
+
+\textbf{Dépôt Git public :} \url{https://github.com/MedIliasEzzemouri/baacProjet}. Le projet présenté dans ce rapport est la version BAAC 2023 exécutée sur Onyxia. Son code, ses résultats et ses preuves d'exécution sont conservés dans le workspace et l'archive de reproduction.
+
+L'historique antérieur consulté le 11/12 comporte deux commits ce même jour : les dix commits sur plusieurs jours et les contributions des deux membres ne sont pas attestés. L'identification des auteurs ne prouve pas, à elle seule, une contribution Git. \textbf{Auteurs : \Auteur{} -- \Binome{}.}
+
+\subsection*{Sources et traçabilité}
+\small
+[1] ONISR / ministère de l'Intérieur, \href{https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025}{bases annuelles BAAC}, data.gouv.fr, Licence Ouverte. URL des ressources et empreintes : \texttt{donnees/manifest.json}.\\
+\noindent[2] ONISR, \href{https://www.onisr.securite-routiere.gouv.fr/sites/default/files/2024-10/Description\%20des\%20bases\%20de\%20donn\%C3\%A9es\%20annuelles.pdf}{\textit{Description des bases de données annuelles, années 2005 à 2023}}, 23/10/2024.\\
+Mesures et résultats de l'exécution S3 du 11/12/2026 : \texttt{donnees/resultats.json}. Les graphiques sont éditables dans \texttt{graphes/} ; les mesures des cinq répétitions figurent dans \texttt{donnees/benchmark.csv}.
+\end{document}
