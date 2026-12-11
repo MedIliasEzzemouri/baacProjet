@@ -1,0 +1,36 @@
+{
+  "dataset_id": "53698f4ca3a729239d2036df",
+  "dataset_page": "https://www.data.gouv.fr/datasets/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025",
+  "license": "fr-lo",
+  "year": 2025,
+  "resources": {
+    "caract": {
+      "title": "Caract_2025.csv",
+      "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/20261030-141517/caract-2025.csv",
+      "resource_id": "e5a1c21d-17cb-4ee0-b85f-8e34aba4d309",
+      "bytes": 6622493,
+      "sha256": "2e2451b411ba40d05ff1cd455b63619b54f7356b7e8b543af97a004b7f3dcdf7"
+    },
+    "lieux": {
+      "title": "Lieux_2025.csv",
+      "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/20261030-141502/lieux-2025.csv",
+      "resource_id": "29db11b7-dad2-480f-943d-725ffdeb9a27",
+      "bytes": 7260013,
+      "sha256": "808f50ea1f2b6f877d9c4b500552855cb3f1e0da24bc83d1a7241187bf851fce"
+    },
+    "vehicules": {
+      "title": "Vehicules_2025.csv",
+      "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/20261201-160555/vehicules-2025.csv",
+      "resource_id": "58ba05bf-661d-4c59-b504-3d77336ccb8f",
+      "bytes": 6450935,
+      "sha256": "aaad8138be57bd9c54631ac775f5af41b233941ccc87eaee69dc2a2f55162c19"
+    },
+    "usagers": {
+      "title": "Usagers_2025.csv",
+      "url": "https://static.data.gouv.fr/resources/bases-de-donnees-annuelles-des-accidents-corporels-de-la-circulation-routiere-annees-de-2005-a-2025/20261030-141441/usagers-2025.csv",
+      "resource_id": "513b5a4a-20cc-4ee2-a0c8-5e5a82ad69a4",
+      "bytes": 13967977,
+      "sha256": "91dc51b6dc5b0fd99b70776f2b77b627bd41a896584720923fcbe198d526e121"
+    }
+  }
+}

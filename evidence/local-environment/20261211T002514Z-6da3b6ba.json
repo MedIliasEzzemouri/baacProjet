@@ -1,0 +1,23 @@
+{
+  "environment": "LOCAL_DOCKER",
+  "author_label": "mi-ezzemouri-ece",
+  "started_at_utc": "2026-12-11T00:25:04.801713+00:00",
+  "versions": {
+    "pyspark": "4.1.0",
+    "duckdb": "1.4.3",
+    "boto3": "1.44.23",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1"
+  },
+  "s3": {
+    "status": "PASS",
+    "bucket": "bigdata-project-local",
+    "sha256": "20b526b2a08653821b33a8a003828d5295ea5751ad467a97bafb394da165d378"
+  },
+  "independent_engine_check": {
+    "spark": 5050,
+    "duckdb": 5050,
+    "status": "PASS"
+  },
+  "finished_at_utc": "2026-12-11T00:25:14.902215+00:00"
+}

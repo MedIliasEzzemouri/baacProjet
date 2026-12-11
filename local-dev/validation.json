@@ -1,0 +1,17 @@
+{
+  "prepared_at_utc": "2026-12-11T00:15:38.072360+00:00",
+  "target_mac_directory": "/Users/iliasezzemouri/Documents/projetbigdata",
+  "prepared_in": "Linux distant",
+  "checked": [
+    "syntaxe Python",
+    "TOML et YAML",
+    "resolution uv.lock: 78 packages",
+    "bootstrap conserve le .env existant et applique 0600"
+  ],
+  "not_executed": [
+    "construction Docker",
+    "test S3 et Spark",
+    "installation ou execution sur le Mac"
+  ],
+  "project_dataset_and_pipeline": "a inspecter dans le dossier du Mac"
+}

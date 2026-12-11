@@ -1,0 +1,102 @@
+{
+  "environment": "LOCAL_DOCKER",
+  "captured_at_utc": "2026-12-11T00:31:24.909703+00:00",
+  "bucket": "bigdata-project-local",
+  "objects": [
+    {
+      "key": "baac/2025/processed/20261211T002917Z-c14fc42d/run.json",
+      "bytes": 7899,
+      "last_modified_utc": "2026-12-11T00:29:31+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T002917Z-c14fc42d/synthese.csv",
+      "bytes": 43003,
+      "last_modified_utc": "2026-12-11T00:29:31+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T002917Z-c14fc42d/usagers_enrichis/_SUCCESS",
+      "bytes": 0,
+      "last_modified_utc": "2026-12-11T00:29:31+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T002917Z-c14fc42d/usagers_enrichis/part-00000-863ed0f0-c66a-4d08-9207-1a59395ef2c1-c000.snappy.parquet",
+      "bytes": 154012,
+      "last_modified_utc": "2026-12-11T00:29:31+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T002917Z-c14fc42d/usagers_enrichis/part-00001-863ed0f0-c66a-4d08-9207-1a59395ef2c1-c000.snappy.parquet",
+      "bytes": 159605,
+      "last_modified_utc": "2026-12-11T00:29:31+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T002917Z-c14fc42d/usagers_enrichis/part-00002-863ed0f0-c66a-4d08-9207-1a59395ef2c1-c000.snappy.parquet",
+      "bytes": 164788,
+      "last_modified_utc": "2026-12-11T00:29:31+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T002917Z-c14fc42d/usagers_enrichis/part-00003-863ed0f0-c66a-4d08-9207-1a59395ef2c1-c000.snappy.parquet",
+      "bytes": 165450,
+      "last_modified_utc": "2026-12-11T00:29:31+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/run.json",
+      "bytes": 9699,
+      "last_modified_utc": "2026-12-11T00:30:56+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/synthese.csv",
+      "bytes": 43003,
+      "last_modified_utc": "2026-12-11T00:30:56+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/_SUCCESS",
+      "bytes": 0,
+      "last_modified_utc": "2026-12-11T00:30:56+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00000-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 154012,
+      "last_modified_utc": "2026-12-11T00:30:56+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00001-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 159605,
+      "last_modified_utc": "2026-12-11T00:30:56+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00002-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 164788,
+      "last_modified_utc": "2026-12-11T00:30:56+00:00"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00003-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 165450,
+      "last_modified_utc": "2026-12-11T00:30:56+00:00"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/caract_2025.csv",
+      "bytes": 451508,
+      "last_modified_utc": "2026-12-11T00:29:17+00:00"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/lieux_2025.csv",
+      "bytes": 428295,
+      "last_modified_utc": "2026-12-11T00:29:17+00:00"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/manifest.json",
+      "bytes": 3554,
+      "last_modified_utc": "2026-12-11T00:29:17+00:00"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/usagers_2025.csv",
+      "bytes": 918187,
+      "last_modified_utc": "2026-12-11T00:29:17+00:00"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/vehicules_2025.csv",
+      "bytes": 399101,
+      "last_modified_utc": "2026-12-11T00:29:17+00:00"
+    }
+  ]
+}

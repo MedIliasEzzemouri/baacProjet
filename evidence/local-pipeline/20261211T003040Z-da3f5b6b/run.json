@@ -1,0 +1,347 @@
+{
+  "environment": "LOCAL_DOCKER",
+  "run_id": "20261211T003040Z-da3f5b6b",
+  "started_at_utc": "2026-12-11T00:30:40.216659+00:00",
+  "versions": {
+    "pyspark": "4.1.0",
+    "duckdb": "1.4.3",
+    "boto3": "1.44.23",
+    "pyarrow": "23.0.1"
+  },
+  "raw_csv_bytes": 2197091,
+  "raw_prefix": "s3://bigdata-project-local/baac/2025/raw/a82b7dcadb908409",
+  "processed_prefix": "s3://bigdata-project-local/baac/2025/processed/20261211T003040Z-da3f5b6b",
+  "quality": {
+    "usagers": {
+      "raw_rows": 11688,
+      "rows_after_exact_dedup": 11688,
+      "exact_duplicates_removed": 0,
+      "examples": [],
+      "missing_optional_columns": []
+    },
+    "caract": {
+      "raw_rows": 5000,
+      "rows_after_exact_dedup": 5000,
+      "exact_duplicates_removed": 0,
+      "examples": [],
+      "missing_optional_columns": []
+    },
+    "lieux": {
+      "raw_rows": 6450,
+      "rows_after_exact_dedup": 6450,
+      "exact_duplicates_removed": 0,
+      "examples": [],
+      "missing_optional_columns": [],
+      "conflicting_values": {
+        "catr": {
+          "accidents": 0,
+          "fallback": "0",
+          "examples": []
+        },
+        "surf": {
+          "accidents": 16,
+          "fallback": "0",
+          "examples": [
+            {
+              "Num_Acc": "202500000008",
+              "source_values": [
+                "1",
+                "2"
+              ],
+              "Nb_lieux_source": 2
+            },
+            {
+              "Num_Acc": "202500000331",
+              "source_values": [
+                "1",
+                "2"
+              ],
+              "Nb_lieux_source": 2
+            },
+            {
+              "Num_Acc": "202500004763",
+              "source_values": [
+                "1",
+                "2"
+              ],
+              "Nb_lieux_source": 2
+            }
+          ]
+        },
+        "vma": {
+          "accidents": 437,
+          "fallback": null,
+          "examples": [
+            {
+              "Num_Acc": "202500000149",
+              "source_values": [
+                " -1",
+                "50"
+              ],
+              "Nb_lieux_source": 2
+            },
+            {
+              "Num_Acc": "202500000152",
+              "source_values": [
+                " -1",
+                "80"
+              ],
+              "Nb_lieux_source": 2
+            },
+            {
+              "Num_Acc": "202500000170",
+              "source_values": [
+                "50",
+                "80"
+              ],
+              "Nb_lieux_source": 2
+            }
+          ]
+        }
+      },
+      "accidents_with_multiple_rows": 1435
+    },
+    "vehicules": {
+      "raw_rows": 8539,
+      "rows_after_exact_dedup": 8539,
+      "exact_duplicates_removed": 0,
+      "examples": [],
+      "missing_optional_columns": []
+    },
+    "transformed": {
+      "missing_caract_match": {
+        "rows": 0,
+        "examples": []
+      },
+      "missing_lieux_match": {
+        "rows": 0,
+        "examples": []
+      },
+      "missing_vehicule_match": {
+        "rows": 0,
+        "examples": []
+      },
+      "invalid_or_missing_age": {
+        "rows": 226,
+        "examples": [
+          {
+            "Usager_ID": "usagers_2025.csv/10008",
+            "Num_Acc": "202500047563",
+            "an": 2025,
+            "an_nais": null,
+            "hrmn": "21:15",
+            "lat": 45.68888,
+            "long": 4.86462,
+            "grav": 1,
+            "sexe": -1,
+            "_raw_lat": "45,68888000",
+            "_raw_long": "4,86462000",
+            "_raw_an_nais": null,
+            "_raw_hrmn": "21:15"
+          },
+          {
+            "Usager_ID": "usagers_2025.csv/10219",
+            "Num_Acc": "202500048670",
+            "an": 2025,
+            "an_nais": null,
+            "hrmn": "20:10",
+            "lat": 48.89895,
+            "long": 2.53652,
+            "grav": 1,
+            "sexe": -1,
+            "_raw_lat": "48,89895000",
+            "_raw_long": "2,53652000",
+            "_raw_an_nais": null,
+            "_raw_hrmn": "20:10"
+          },
+          {
+            "Usager_ID": "usagers_2025.csv/10221",
+            "Num_Acc": "202500048689",
+            "an": 2025,
+            "an_nais": null,
+            "hrmn": "17:35",
+            "lat": 49.0995,
+            "long": 1.48841,
+            "grav": 1,
+            "sexe": -1,
+            "_raw_lat": "49,09950000",
+            "_raw_long": "1,48841000",
+            "_raw_an_nais": null,
+            "_raw_hrmn": "17:35"
+          }
+        ]
+      },
+      "invalid_or_missing_date": {
+        "rows": 0,
+        "examples": []
+      },
+      "invalid_or_missing_time": {
+        "rows": 0,
+        "examples": []
+      },
+      "invalid_or_missing_coordinates": {
+        "rows": 0,
+        "examples": []
+      },
+      "unknown_gravity": {
+        "rows": 0,
+        "examples": []
+      },
+      "unknown_sex": {
+        "rows": 199,
+        "examples": [
+          {
+            "Usager_ID": "usagers_2025.csv/10008",
+            "Num_Acc": "202500047563",
+            "an": 2025,
+            "an_nais": null,
+            "hrmn": "21:15",
+            "lat": 45.68888,
+            "long": 4.86462,
+            "grav": 1,
+            "sexe": -1,
+            "_raw_lat": "45,68888000",
+            "_raw_long": "4,86462000",
+            "_raw_an_nais": null,
+            "_raw_hrmn": "21:15"
+          },
+          {
+            "Usager_ID": "usagers_2025.csv/10219",
+            "Num_Acc": "202500048670",
+            "an": 2025,
+            "an_nais": null,
+            "hrmn": "20:10",
+            "lat": 48.89895,
+            "long": 2.53652,
+            "grav": 1,
+            "sexe": -1,
+            "_raw_lat": "48,89895000",
+            "_raw_long": "2,53652000",
+            "_raw_an_nais": null,
+            "_raw_hrmn": "20:10"
+          },
+          {
+            "Usager_ID": "usagers_2025.csv/10221",
+            "Num_Acc": "202500048689",
+            "an": 2025,
+            "an_nais": null,
+            "hrmn": "17:35",
+            "lat": 49.0995,
+            "long": 1.48841,
+            "grav": 1,
+            "sexe": -1,
+            "_raw_lat": "49,09950000",
+            "_raw_long": "1,48841000",
+            "_raw_an_nais": null,
+            "_raw_hrmn": "17:35"
+          }
+        ]
+      },
+      "unknown_weather": {
+        "rows": 0,
+        "examples": []
+      },
+      "unknown_luminosity": {
+        "rows": 0,
+        "examples": []
+      },
+      "unknown_road": {
+        "rows": 0,
+        "examples": []
+      }
+    }
+  },
+  "s3_raw_objects": [
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/caract_2025.csv",
+      "bytes": 451508,
+      "sha256": "6b7f90f446d23be29e096e00d9723619b30b769b1bdc7eb97efe4eb09c0eca86"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/lieux_2025.csv",
+      "bytes": 428295,
+      "sha256": "1e78c2fdf8f7412d41da64dab1598ab81b06647dea88d38ba360a7f79ec6b743"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/vehicules_2025.csv",
+      "bytes": 399101,
+      "sha256": "69fd9ab9061e24113f3ed54f92246af4cb741d9624a0a9351a422bd9e7721922"
+    },
+    {
+      "key": "baac/2025/raw/a82b7dcadb908409/usagers_2025.csv",
+      "bytes": 918187,
+      "sha256": "5842f4ac170ab2abfda8aa14ef699a9712ad639b1216db0d92275518a1c2d290"
+    }
+  ],
+  "s3_processed_objects": [
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/synthese.csv",
+      "bytes": 43003,
+      "sha256": "654b66d83c6f7c4d6399e11f0c47f3ff5c2cab42ad214b2f9808cdba317dbdeb"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/_SUCCESS",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00000-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 154012,
+      "sha256": "e2c6728ed748a8c9de09c20b0ff0cb849dd4818e872a7ff60fe0e0ce0425f806"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00001-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 159605,
+      "sha256": "dec74427ca2ed02effdbce6aabf2c12c34379ca80d44dd4146cd7dd6509e8ac1"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00002-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 164788,
+      "sha256": "b5275532a47a8fca832ec10d69c0d39a808d3f17cbd1c3d631487cc408808bbb"
+    },
+    {
+      "key": "baac/2025/processed/20261211T003040Z-da3f5b6b/usagers_enrichis/part-00003-078ef006-d7c0-4611-a6dd-e6bc379e1a1f-c000.snappy.parquet",
+      "bytes": 165450,
+      "sha256": "640f03ed56d150ab268d4b44be7b7c40858f759df4f229e5b7d97e117abf338b"
+    }
+  ],
+  "scope": "Extrait deterministe BAAC 2025; execution locale, aucune preuve Onyxia.",
+  "joins": [
+    {
+      "table": "caract",
+      "before": 11688,
+      "after": 11688
+    },
+    {
+      "table": "lieux",
+      "before": 11688,
+      "after": 11688
+    },
+    {
+      "table": "vehicules",
+      "before": 11688,
+      "after": 11688
+    }
+  ],
+  "usagers_rows": 11688,
+  "accidents": 5000,
+  "summary_groups": 656,
+  "independent_verification": {
+    "status": "PASS",
+    "engine": "DuckDB",
+    "source": "quatre CSV bruts, transformations SQL independantes",
+    "usagers": 11688,
+    "accidents": 5000,
+    "summary_groups_checked": 656,
+    "summary_differences": 0,
+    "enriched_row_differences": 0,
+    "gravity_counts": {
+      "Blesse hospitalise": 1813,
+      "Blesse leger": 4658,
+      "Indemne": 4907,
+      "Tue": 310
+    }
+  },
+  "finished_at_utc": "2026-12-11T00:30:56.505812+00:00",
+  "status": "PASS"
+}

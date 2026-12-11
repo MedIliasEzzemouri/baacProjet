@@ -1,0 +1,34 @@
+ Container ece-bigdata-local-s3-1 Running 
+ Container ece-bigdata-local-app-run-a1374417c2ec Creating 
+ Container ece-bigdata-local-app-run-a1374417c2ec Created 
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/11 00:29:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 2) / 2]                                                                                {
+  "run_id": "20261211T002917Z-c14fc42d",
+  "status": "PASS",
+  "accidents": 5000,
+  "usagers_rows": 11688,
+  "raw_csv_bytes": 2197091,
+  "raw_prefix": "s3://bigdata-project-local/baac/2025/raw/a82b7dcadb908409",
+  "processed_prefix": "s3://bigdata-project-local/baac/2025/processed/20261211T002917Z-c14fc42d",
+  "independent_verification": {
+    "status": "PASS",
+    "engine": "DuckDB",
+    "source": "quatre CSV bruts, transformations SQL independantes",
+    "usagers": 11688,
+    "accidents": 5000,
+    "summary_groups_checked": 656,
+    "summary_differences": 0,
+    "enriched_row_differences": 0,
+    "gravity_counts": {
+      "Blesse hospitalise": 1813,
+      "Blesse leger": 4658,
+      "Indemne": 4907,
+      "Tue": 310
+    }
+  }
+}
+BAAC_PIPELINE_PASS /workspace/evidence/local-pipeline/20261211T002917Z-c14fc42d/run.json

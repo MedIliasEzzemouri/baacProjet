@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "pdf_pages": 4,
+  "visual_review": "Les quatre pages rendues par Poppler ont ete inspectees; aucun chevauchement ni texte coupe observe.",
+  "text_checks": "Auteurs, groupe, marque locale sur chaque page, resultats, sources et scenario x100 presents.",
+  "analytics_checks": "Totaux reconcilies; parts recalculees; comparaison Spark/DuckDB reelle avec 656 groupes identiques.",
+  "original_files_preserved": 13,
+  "pdf_sha256": "1d9135486c912fd4cc9c171a90adfa85c49e73c40e141b1ddfbf49a03cfeb8b6",
+  "layout_bounds": [
+    {
+      "page": 1,
+      "body_bottom_pt": 677.28
+    },
+    {
+      "page": 2,
+      "body_bottom_pt": 649.48
+    },
+    {
+      "page": 3,
+      "body_bottom_pt": 707.88
+    },
+    {
+      "page": 4,
+      "body_bottom_pt": 658.9
+    }
+  ],
+  "pending": "URL du depot public attendue des auteurs; conformite Onyxia non attestee."
+}
