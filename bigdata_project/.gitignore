@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+data/staging/
+*.crc
+.DS_Store
+data/raw/
+results/silver_users/
+evidence/history/

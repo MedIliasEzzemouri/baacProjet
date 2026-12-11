@@ -1,0 +1,30 @@
+NAMESPACE user-mi-ezzemouri-ece UTC 2026-12-11T17:05:04.624042+00:00 MODE S3
+S3_ROUNDTRIP_SHA256_PASS bigdata_project/baac2023/raw/caract.csv 828877
+S3_ROUNDTRIP_SHA256_PASS bigdata_project/baac2023/raw/usagers.csv 1670788
+WARNING: Using incubator modules: jdk.incubator.vector
+
+[Stage 0:>                                                                                                                                                                         (0 + 1) / 1]
+
+                                                                                                                                                                                               
+
+[Stage 2:>                                                                                                                                                                         (0 + 1) / 1]
+
+                                                                                                                                                                                               
+
+[Stage 15:>                                                                                                                                                                        (0 + 1) / 1]
+
+[Stage 17:>                                                                                                                                                                        (0 + 2) / 2]
+
+[Stage 17:====================================================================================>                                                                                    (1 + 1) / 2]
+
+                                                                                                                                                                                               
+
+[Stage 72:>                                                                                                                                                                        (0 + 2) / 2]
+
+                                                                                                                                                                                               
+SPARK_QUALITY {"raw_users": 21192, "users_after_dedup": 21192, "exact_duplicates_removed": 0, "accidents": 9182, "orphan_users": 0, "joined_users": 21192, "unknown_gravity": 25, "unknown_light": 0, "unknown_or_invalid_age": 423, "user_ids_with_spaces": 21192, "examples_unknown_gravity": [{"accident_id": "202300001254", "user_id": "203848239", "grav": -1}, {"accident_id": "202300003552", "user_id": "203842864", "grav": -1}, {"accident_id": "202300005985", "user_id": "203837067", "grav": -1}], "examples_unknown_age": [{"accident_id": "202300000235", "user_id": "203850639", "an_nais": null}, {"accident_id": "202300000527", "user_id": "203849932", "an_nais": null}, {"accident_id": "202300000775", "user_id": "203849343", "an_nais": null}]}
+SPARK_GOLD [{"lum": 1, "users": 13799, "known_gravity": 13787, "killed": 346, "label": "Plein jour", "killed_pct": 2.5096105026474214}, {"lum": 2, "users": 1356, "known_gravity": 1356, "killed": 53, "label": "Aube ou crepuscule", "killed_pct": 3.9085545722713864}, {"lum": 3, "users": 2377, "known_gravity": 2376, "killed": 138, "label": "Nuit sans eclairage", "killed_pct": 5.808080808080808}, {"lum": 4, "users": 235, "known_gravity": 235, "killed": 9, "label": "Nuit eclairage eteint", "killed_pct": 3.8297872340425534}, {"lum": 5, "users": 3425, "known_gravity": 3413, "killed": 54, "label": "Nuit eclairage allume", "killed_pct": 1.582185760328157}]
+DUCKDB_RAW_VERIFICATION_PASS [(1, 13799, 13787, 346), (2, 1356, 1356, 53), (3, 2377, 2376, 138), (4, 235, 235, 9), (5, 3425, 3413, 54)]
+BENCHMARK {"spark": {"seconds": [0.6486833840608597, 1.0064244829118252, 0.535026904894039, 0.5230754551012069, 0.5401505748741329], "median_seconds": 0.5401505748741329}, "duckdb": {"seconds": [0.00691772298887372, 0.004973223898559809, 0.0049457550048828125, 0.004779697861522436, 0.004276335937902331], "median_seconds": 0.0049457550048828125}}
+S3_OBJECTS [{"key": "bigdata_project/baac2023/manifest.json", "bytes": 1386}, {"key": "bigdata_project/baac2023/processed/gold_light.csv", "bytes": 311}, {"key": "bigdata_project/baac2023/processed/silver_users/part-00000-7eff0d35-6929-4424-a4ae-50b99ef1ea83-c000.snappy.parquet", "bytes": 135018}, {"key": "bigdata_project/baac2023/processed/silver_users/part-00001-7eff0d35-6929-4424-a4ae-50b99ef1ea83-c000.snappy.parquet", "bytes": 135809}, {"key": "bigdata_project/baac2023/raw/caract.csv", "bytes": 828877}, {"key": "bigdata_project/baac2023/raw/usagers.csv", "bytes": 1670788}]
+PIPELINE_PASS s3 elapsed_seconds 43.11272806301713 UTC 2026-12-11T17:05:47.761938+00:00

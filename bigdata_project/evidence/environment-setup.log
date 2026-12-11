@@ -1,0 +1,23 @@
+UTC 2026-12-11T15:35:01.155184+00:00
+NAMESPACE user-mi-ezzemouri-ece
+Using CPython 3.13.15 interpreter at: /opt/python/bin/python3
+Creating virtual environment at: bigdata_project/.venv
+Activate with: source bigdata_project/.venv/bin/activate
+Using Python 3.13.15 environment at: bigdata_project/.venv
+Resolved 7 packages in 396ms
+Downloading botocore (16.8MiB)
+ Downloaded botocore
+Prepared 2 packages in 648ms
+Installed 7 packages in 94ms
+ + boto3==1.44.23
+ + botocore==1.44.23
+ + jmespath==1.1.0
+ + python-dateutil==2.9.0.post0
+ + s3transfer==0.19.3
+ + six==1.17.0
+ + urllib3==2.8.0
+PYSPARK 4.1.1
+DUCKDB 1.5.5
+BOTO3 1.44.23
+PROJECT_IMPORTS_PASS
+

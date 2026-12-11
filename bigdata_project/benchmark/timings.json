@@ -1,0 +1,31 @@
+{
+  "namespace": "user-mi-ezzemouri-ece",
+  "utc": "2026-12-11T17:05:04.624042+00:00",
+  "protocol": "Same clean Parquet, same group-by SQL, local 2 threads, one warmup, five measured repetitions; startup excluded",
+  "timings": {
+    "spark": {
+      "seconds": [
+        0.6486833840608597,
+        1.0064244829118252,
+        0.535026904894039,
+        0.5230754551012069,
+        0.5401505748741329
+      ],
+      "median_seconds": 0.5401505748741329
+    },
+    "duckdb": {
+      "seconds": [
+        0.00691772298887372,
+        0.004973223898559809,
+        0.0049457550048828125,
+        0.004779697861522436,
+        0.004276335937902331
+      ],
+      "median_seconds": 0.0049457550048828125
+    }
+  },
+  "spark_startup_seconds": 10.49652894004248,
+  "spark_processing_seconds": 25.886279231868684,
+  "duckdb_verification_seconds": 0.39992655417881906,
+  "total_s3_seconds": 43.11272806301713
+}

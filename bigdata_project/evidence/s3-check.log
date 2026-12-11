@@ -1,0 +1,15 @@
+NAMESPACE: user-mi-ezzemouri-ece
+UTC: 2026-12-11T17:08:59.664974+00:00
+EXECUTION UTC: 2026-12-11T17:05:04.624042+00:00 MODE: s3
+BUCKET: user-mi-ezzemouri-ece PREFIX: bigdata_project/baac2023
+evidence/results.json 4816 bytes
+manifest.json 1386 bytes
+processed/gold_light.csv 311 bytes
+processed/silver_users/part-00000-7eff0d35-6929-4424-a4ae-50b99ef1ea83-c000.snappy.parquet 135018 bytes
+processed/silver_users/part-00001-7eff0d35-6929-4424-a4ae-50b99ef1ea83-c000.snappy.parquet 135809 bytes
+raw/caract.csv 828877 bytes
+raw/usagers.csv 1670788 bytes
+S3_RAW_SHA256_PASS 2499665 bytes
+S3_GOLD_BYTES_MATCH_PASS 311 bytes
+DUCKDB_S3_PARQUET_PASS 21192 users 600 killed; 5 groups
+S3_VERIFICATION_PASS | raw + processed objects read and checked

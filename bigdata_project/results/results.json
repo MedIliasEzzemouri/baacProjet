@@ -1,0 +1,226 @@
+{
+  "utc": "2026-12-11T17:05:04.624042+00:00",
+  "namespace": "user-mi-ezzemouri-ece",
+  "host": "jupyter-pyspark-650024-0",
+  "mode": "s3",
+  "versions": {
+    "python": "3.13.15",
+    "spark": "4.1.1",
+    "duckdb": "1.5.5"
+  },
+  "raw_bytes": 2499665,
+  "quality": {
+    "raw_users": 21192,
+    "users_after_dedup": 21192,
+    "exact_duplicates_removed": 0,
+    "accidents": 9182,
+    "orphan_users": 0,
+    "joined_users": 21192,
+    "unknown_gravity": 25,
+    "unknown_light": 0,
+    "unknown_or_invalid_age": 423,
+    "user_ids_with_spaces": 21192,
+    "examples_unknown_gravity": [
+      {
+        "accident_id": "202300001254",
+        "user_id": "203848239",
+        "grav": -1
+      },
+      {
+        "accident_id": "202300003552",
+        "user_id": "203842864",
+        "grav": -1
+      },
+      {
+        "accident_id": "202300005985",
+        "user_id": "203837067",
+        "grav": -1
+      }
+    ],
+    "examples_unknown_age": [
+      {
+        "accident_id": "202300000235",
+        "user_id": "203850639",
+        "an_nais": null
+      },
+      {
+        "accident_id": "202300000527",
+        "user_id": "203849932",
+        "an_nais": null
+      },
+      {
+        "accident_id": "202300000775",
+        "user_id": "203849343",
+        "an_nais": null
+      }
+    ]
+  },
+  "gold": [
+    {
+      "lum": 1,
+      "users": 13799,
+      "known_gravity": 13787,
+      "killed": 346,
+      "label": "Plein jour",
+      "killed_pct": 2.5096105026474214
+    },
+    {
+      "lum": 2,
+      "users": 1356,
+      "known_gravity": 1356,
+      "killed": 53,
+      "label": "Aube ou crepuscule",
+      "killed_pct": 3.9085545722713864
+    },
+    {
+      "lum": 3,
+      "users": 2377,
+      "known_gravity": 2376,
+      "killed": 138,
+      "label": "Nuit sans eclairage",
+      "killed_pct": 5.808080808080808
+    },
+    {
+      "lum": 4,
+      "users": 235,
+      "known_gravity": 235,
+      "killed": 9,
+      "label": "Nuit eclairage eteint",
+      "killed_pct": 3.8297872340425534
+    },
+    {
+      "lum": 5,
+      "users": 3425,
+      "known_gravity": 3413,
+      "killed": 54,
+      "label": "Nuit eclairage allume",
+      "killed_pct": 1.582185760328157
+    }
+  ],
+  "stratified": [
+    {
+      "lum": 1,
+      "agg": 1,
+      "users": 5373,
+      "known_gravity": 5370,
+      "killed": 237
+    },
+    {
+      "lum": 1,
+      "agg": 2,
+      "users": 8426,
+      "known_gravity": 8417,
+      "killed": 109
+    },
+    {
+      "lum": 2,
+      "agg": 1,
+      "users": 570,
+      "known_gravity": 570,
+      "killed": 44
+    },
+    {
+      "lum": 2,
+      "agg": 2,
+      "users": 786,
+      "known_gravity": 786,
+      "killed": 9
+    },
+    {
+      "lum": 3,
+      "agg": 1,
+      "users": 1989,
+      "known_gravity": 1989,
+      "killed": 122
+    },
+    {
+      "lum": 3,
+      "agg": 2,
+      "users": 388,
+      "known_gravity": 387,
+      "killed": 16
+    },
+    {
+      "lum": 4,
+      "agg": 1,
+      "users": 89,
+      "known_gravity": 89,
+      "killed": 7
+    },
+    {
+      "lum": 4,
+      "agg": 2,
+      "users": 146,
+      "known_gravity": 146,
+      "killed": 2
+    },
+    {
+      "lum": 5,
+      "agg": 1,
+      "users": 280,
+      "known_gravity": 279,
+      "killed": 7
+    },
+    {
+      "lum": 5,
+      "agg": 2,
+      "users": 3145,
+      "known_gravity": 3134,
+      "killed": 47
+    }
+  ],
+  "independent_verification": "PASS",
+  "timings": {
+    "spark": {
+      "seconds": [
+        0.6486833840608597,
+        1.0064244829118252,
+        0.535026904894039,
+        0.5230754551012069,
+        0.5401505748741329
+      ],
+      "median_seconds": 0.5401505748741329
+    },
+    "duckdb": {
+      "seconds": [
+        0.00691772298887372,
+        0.004973223898559809,
+        0.0049457550048828125,
+        0.004779697861522436,
+        0.004276335937902331
+      ],
+      "median_seconds": 0.0049457550048828125
+    }
+  },
+  "ingest_seconds": 0.9399844959843904,
+  "spark_startup_seconds": 10.49652894004248,
+  "spark_processing_seconds": 25.886279231868684,
+  "duckdb_verification_seconds": 0.39992655417881906,
+  "s3_objects": [
+    {
+      "key": "bigdata_project/baac2023/manifest.json",
+      "bytes": 1386
+    },
+    {
+      "key": "bigdata_project/baac2023/processed/gold_light.csv",
+      "bytes": 311
+    },
+    {
+      "key": "bigdata_project/baac2023/processed/silver_users/part-00000-7eff0d35-6929-4424-a4ae-50b99ef1ea83-c000.snappy.parquet",
+      "bytes": 135018
+    },
+    {
+      "key": "bigdata_project/baac2023/processed/silver_users/part-00001-7eff0d35-6929-4424-a4ae-50b99ef1ea83-c000.snappy.parquet",
+      "bytes": 135809
+    },
+    {
+      "key": "bigdata_project/baac2023/raw/caract.csv",
+      "bytes": 828877
+    },
+    {
+      "key": "bigdata_project/baac2023/raw/usagers.csv",
+      "bytes": 1670788
+    }
+  ],
+  "total_seconds": 43.11272806301713
+}

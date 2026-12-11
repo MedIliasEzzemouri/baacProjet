@@ -1,0 +1,5 @@
+# Onyxia already provides Spark, DuckDB, Java and Python.
+# For a new local Python 3.13 environment, Java 21 is also required.
+pyspark==4.1.1
+duckdb==1.5.5
+boto3==1.44.23
